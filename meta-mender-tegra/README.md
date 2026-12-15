@@ -143,7 +143,8 @@ state and verification, `/dev/disk/by-partlabel/APP{,_b}` for the partitions,
 inside the artifact, so nothing has to mount the freshly written slot.
 
 The artifact keeps the canonical `.mender` name and still provides
-`rootfs-image.version`, so the upload and the server side are unchanged. Only the
+`rootfs-image.version` and `rootfs-image.checksum`, so the upload, the server side
+and delta artifacts depending on the checksum are unchanged. Only the
 payload type inside differs; `mender-artifact read` tells the two apart.
 
 Verification window, why `nv_update_verifier` is disabled rather than removed, and
