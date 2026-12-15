@@ -95,6 +95,11 @@ IMAGE_CMD:tegra-mender-native () {
     # unchanged by switching schemes. --software-filesystem alone will not do:
     # it composes <filesystem>.<type>.version, which would yield
     # rootfs-image.tegra-rootfs-image.version. Set it explicitly instead.
+    #
+    # Provide rootfs-image.checksum too. mender-artifact adds it to rootfs-image
+    # artifacts by itself, but not to module-image ones, and delta updates such
+    # as mender-binary-delta depend on it to name the rootfs they apply to.
+    rootfs_checksum=$(sha256sum $rootfs_img | cut -d' ' -f1)
     mender-artifact write module-image \
         -n ${MENDER_ARTIFACT_NAME} \
         -T ${TEGRA_NATIVE_ARTIFACT_TYPE} \
@@ -104,6 +109,7 @@ IMAGE_CMD:tegra-mender-native () {
         --no-default-software-version \
         --no-default-clears-provides \
         --provides rootfs-image.version:${MENDER_ARTIFACT_NAME} \
+        --provides rootfs-image.checksum:$rootfs_checksum \
         --clears-provides "rootfs-image.*" \
         ${MENDER_ARTIFACT_EXTRA_ARGS} \
         -o ${IMGDEPLOYDIR}/${TEGRA_NATIVE_ARTIFACT}
