@@ -12,7 +12,7 @@ repos:
       meta-filesystems:
   meta-qt5:
     url: https://github.com/meta-qt5/meta-qt5
-    commit: 644ebf220245bdc06e7696ccc90acc97a0dd2566
+    commit: 916d37e38077850ff5a0ac4fce6f2a55ba5b2a86
   meta-toradex-distro:
     url: https://git.toradex.com/meta-toradex-distro.git
     branch: scarthgap-7.x.y
