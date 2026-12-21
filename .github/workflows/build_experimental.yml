@@ -27,7 +27,8 @@ jobs:
           olimex-imx8mp-evb,
           imx93-var-som,
           nezha-allwinner-d1,
-          arty-z7-20
+          arty-z7-20,
+          apalis-imx8
         ]
         subpath: [.]
         include:
